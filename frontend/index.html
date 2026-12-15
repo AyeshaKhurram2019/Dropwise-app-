@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dropwise – Rainwater Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="rain" aria-hidden="true"></div>
+    <div class="hero-in">
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C12 2 5 10.2 5 15a7 7 0 0 0 14 0C19 10.2 12 2 12 2z" fill="#33c1d6"/><path d="M9 15a3 3 0 0 0 3 3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        Dropwise
+      </div>
+      <h1>Turn your roof into a water source.</h1>
+      <p class="lead">Every monsoon, thousands of litres run off Pakistani roofs into the drain. See how much yours could save, and how much you'd save on tankers.</p>
+
+      <div class="kpis">
+        <div class="kpi k-blue"><span>Water you can collect</span><b><em id="k-litres">—</em> <small>litres</small></b><i id="k-m3x">≈ <span id="k-m3">—</span> m³</i></div>
+        <div class="kpi k-green"><span>Tanker money saved</span><b><small>PKR</small> <em id="k-saved">—</em></b><i>at your tanker price</i></div>
+        <div class="kpi k-amber"><span>Recommended tank</span><b><em id="k-tank">—</em> <small>litres</small></b><i>rounded up to 500 L</i></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="panel setup">
+      <h2><span class="ico">🏠</span> Your roof</h2>
+      <label for="area">Roof area</label>
+      <div class="pair">
+        <input id="area" type="number" step="any" value="10">
+        <select id="unit" aria-label="Area unit">
+          <option value="marla" selected>Marla</option>
+          <option value="sqft">Sq. ft</option>
+          <option value="m2">m²</option>
+        </select>
+      </div>
+      <label for="roof">Roof type</label>
+      <select id="roof"></select>
+      <label for="rain">Rainfall (mm)</label>
+      <input id="rain" type="number" step="any" value="300">
+
+      <h2 class="gap"><span class="ico">👨‍👩‍👧</span> Your household</h2>
+      <label for="people">People in household</label>
+      <input id="people" type="number" step="1" value="4">
+      <label for="lpd">Litres per person per day</label>
+      <input id="lpd" type="number" step="any" value="135">
+      <label for="days">Dry days to cover</label>
+      <input id="days" type="number" step="1" value="30">
+      <label for="price">Tanker price (PKR per 1,000 L)</label>
+      <input id="price" type="number" step="any" value="1500">
+
+      <p id="hint" class="error" role="alert" hidden></p>
+    </aside>
+
+    <div class="content">
+      <nav class="tabs" id="tabs">
+        <button data-tab="t-collect" class="on">💧 Collected</button>
+        <button data-tab="t-scen">📊 Scenarios</button>
+        <button data-tab="t-tank">🛢️ Tank</button>
+        <button data-tab="t-save">💰 Savings</button>
+        <button data-tab="t-city">🌧️ Cities</button>
+        <button data-tab="t-site">✅ Site check</button>
+        <button data-tab="t-sum">📝 Summary</button>
+      </nav>
+
+      <section class="panel tab" id="t-collect">
+        <h2>Estimated collected water</h2>
+        <div id="o-collect" class="out"></div>
+      </section>
+
+      <section class="panel tab" id="t-scen" hidden>
+        <h2>What if the rain is lighter or heavier?</h2>
+        <div id="o-scen" class="out"></div>
+      </section>
+
+      <section class="panel tab" id="t-tank" hidden>
+        <h2>Storage tank estimate</h2>
+        <div class="tankrow">
+          <div class="tank" aria-hidden="true"><div id="water" class="water"></div><span id="pct" class="pct"></span></div>
+          <div id="o-tank" class="out"></div>
+        </div>
+      </section>
+
+      <section class="panel tab" id="t-save" hidden>
+        <h2>Potential savings &amp; payback</h2>
+        <div id="o-save" class="out"></div>
+        <div class="row">
+          <label for="cost">Installation cost in PKR (optional, for payback)</label>
+          <input id="cost" type="number" step="any" placeholder="e.g. 150000">
+        </div>
+        <div id="o-roi" class="out"></div>
+      </section>
+
+      <section class="panel tab" id="t-city" hidden>
+        <h2>Yearly report for a city</h2>
+        <label for="city">City</label>
+        <select id="city"></select>
+        <div id="o-city" class="out"></div>
+      </section>
+
+      <section class="panel tab" id="t-site" hidden>
+        <h2>Site readiness &amp; filtration check</h2>
+        <ul class="stages">
+          <li><b>Gutter mesh:</b> blocks leaves and debris</li>
+          <li><b>First-flush pipe:</b> diverts initial dirty roof water</li>
+          <li><b>Sand/gravel filter:</b> cleans fine silt before storage</li>
+          <li><b>Covered tank:</b> prevents algae and mosquitoes</li>
+        </ul>
+        <div id="checks"></div>
+        <div id="o-site" class="out"></div>
+      </section>
+
+      <section class="panel tab" id="t-sum" hidden>
+        <h2>Summary</h2>
+        <button id="record" type="button">Record summary</button>
+        <div id="o-sum" class="out"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">Dropwise · Programming Fundamentals Lab Project · Fall 2026 · Formulas ported from backend/dropwise.cpp</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
